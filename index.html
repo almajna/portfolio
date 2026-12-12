@@ -118,8 +118,6 @@ h2{font-family:var(--display);font-size:24px;line-height:1.2;font-weight:600;let
 .thumb{transition:border-color 200ms ease;width:200px;max-width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:10px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 12px -6px rgba(0,0,0,.08);color:var(--fg);display:block;overflow:hidden}
 .thumb svg{width:100%;height:100%;display:block}
 .pub h3{font-family:var(--display);font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.022em;margin:0 0 6px;color:var(--fg);text-wrap:balance}
-.pub h3 a,.meta a{box-shadow:inset 0 -1px 0 var(--line-3)}
-@media (hover:hover) and (pointer:fine){.pub h3 a:hover,.meta a:hover{box-shadow:inset 0 -1px 0 var(--fg)}}
 .meta{margin:0 0 12px;font-size:14px;color:var(--fg-3)}
 .meta b{font-weight:500;color:var(--fg-2)}
 .pub p.desc{margin:0 0 16px;color:var(--fg-2);font-size:15px;line-height:1.65;max-width:62ch}
@@ -258,6 +256,21 @@ footer.blk{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-
 <li><a href="#role-saab"><strong>SAAB at Berkeley</strong><span>Vice President</span></a></li></ul></aside>
   </header>
 
+  <section class="blk preprint" id="preprint" aria-labelledby="preprint-title">
+    <article class="preprint-card">
+      <a class="preprint-figure" href="https://doi.org/10.5281/zenodo.25113562" target="_blank" rel="noopener">
+        <img src="three-rounds-cover.webp" width="1296" height="630" alt="First page of the preprint, showing the title, author, and abstract" decoding="async">
+      </a>
+      <div>
+        <p class="preprint-kicker">Preprint</p>
+        <h2 id="preprint-title"><a href="https://doi.org/10.5281/zenodo.25113562" target="_blank" rel="noopener">When three rounds do not suffice for 3-Visits Covering</a></h2>
+        <p class="meta"><b>Amr Almajnouni</b> · Preprint, Zenodo, Dec 2026 · DOI <a href="https://doi.org/10.5281/zenodo.25113562" target="_blank" rel="noopener">10.5281/zenodo.25113562</a></p>
+        <p class="desc">A 15-task 3-Visits Covering instance that has a feasible schedule but no schedule in three permutation rounds, resolving a stronger round-based version of an open question from ISAAC 2026. Proved minimal in the number of tasks.</p>
+        <p class="stack"><b>Methods</b>&ensp;Exhaustive search, C++ verifier, CP-SAT cross-check, AI-assisted proof search</p>
+      </div>
+    </article>
+  </section>
+
   <section class="blk" id="projects">
     <div class="sec">
       <div class="sec-head">
@@ -325,15 +338,6 @@ footer.blk{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-
         </article>
         <details class="research-archive">
           <summary>More research</summary>
-        <article class="pub">
-          <div class="thumb" data-thumb="visits" role="img" aria-label="Schedule grid: three rounds leave one task unvisited, and a longer schedule visits every task"></div>
-          <div>
-            <h3><a href="https://doi.org/10.5281/zenodo.25113562" target="_blank" rel="noopener">When three rounds do not suffice for 3-Visits Covering</a></h3>
-            <p class="meta"><b>Amr Almajnouni</b> · Preprint, Zenodo, Dec 2026 · DOI <a href="https://doi.org/10.5281/zenodo.25113562" target="_blank" rel="noopener">10.5281/zenodo.25113562</a></p>
-            <p class="desc">A 15-task 3-Visits Covering instance that has a feasible schedule but no schedule in three permutation rounds, resolving a stronger round-based version of an open question from ISAAC 2026. Proved minimal in the number of tasks.</p>
-            <p class="stack"><b>Methods</b>&ensp;Exhaustive search, C++ verifier, CP-SAT cross-check, AI-assisted proof search</p>
-          </div>
-        </article>
         <article class="pub">
           <div class="thumb" data-thumb="router" role="img" aria-label="Animated diagram: prompts flow to two open-weight models; two hard prompts escalate to a frontier model"></div>
           <div>
@@ -768,36 +772,6 @@ footer.blk{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-
           setH(26.75 + 23.25 * Math.cos(phase));               // h swings 3.5 ↔ 50
         }
       };
-    },
-
-    // 3-Visits Covering: three permutation rounds leave one task unvisited; a longer schedule covers every task.
-    visits(svg) {
-      const rounds = [
-        [1, 1, 0, 0, 1, 1, 1],
-        [1, 0, 1, 0, 1, 0, 1],
-        [0, 1, 1, 0, 0, 1, 1]
-      ];
-      const x0 = 16, y0 = 12, w = 15, h = 11, gx = 3.2, gy = 5;
-      rounds.forEach((row, r) => {
-        row.forEach((on, c) => {
-          const cell = el('rect', {
-            x: x0 + c * (w + gx), y: y0 + r * (h + gy), width: w, height: h, rx: 2,
-            fill: on ? 'currentColor' : 'none', 'fill-opacity': on ? .82 : 0,
-            stroke: 'currentColor', 'stroke-opacity': on ? 0 : .32, 'stroke-width': .9,
-            class: 't-pop'
-          }, svg);
-          cell.style.transitionDelay = (r * 80 + c * 28) + 'ms';
-        });
-      });
-      const yLine = y0 + rounds.length * (h + gy) + 2;
-      el('line', { x1: x0, x2: x0 + 7 * w + 6 * gx, y1: yLine, y2: yLine, stroke: 'currentColor', 'stroke-opacity': .16, 'stroke-width': 1, class: 't-fade' }, svg);
-      for (let c = 0; c < 7; c++) {
-        const cell = el('rect', {
-          x: x0 + c * (w + gx), y: yLine + 8, width: w, height: h, rx: 2,
-          fill: 'currentColor', 'fill-opacity': .9, class: 't-pop'
-        }, svg);
-        cell.style.transitionDelay = (340 + c * 36) + 'ms';
-      }
     }
   };
 
